@@ -23,6 +23,16 @@
     validate_certs: false
   when:
     - ansible_facts['pkg_mgr'] in [ "dnf", "yum", "zypper", "dnf5" ]
+    - ansible_facts['distribution_major_version'] | int < 10
+
+# EL 10 has OpenPGP v6 keys in its rpm database, which make the gpg based rpm_key module fail.
+- name: Import rpm key (EL 10)  # noqa command-instead-of-module
+  ansible.builtin.command:
+    cmd: "rpm --import {{ jenkins_rpm_key }}"
+  changed_when: false
+  when:
+    - ansible_facts['pkg_mgr'] in [ "dnf", "yum", "zypper", "dnf5" ]
+    - ansible_facts['distribution_major_version'] | int >= 10
 
 - name: Configure apt
   when:
