@@ -9,8 +9,10 @@ _jenkins_requirements:
     # Java needs fonts, a headless Java without fontconfig crashes Jenkins at start.
     - fontconfig
     - dejavu-sans-fonts
+  # openSUSE (Leap 16 and Tumbleweed) has no insserv-compat and the jenkins package does not require it.
   Suse:
-    - insserv-compat
+    - fontconfig
+    - dejavu-fonts
 
 jenkins_requirements: "{{ _jenkins_requirements[ansible_facts['os_family']] | default(_jenkins_requirements['default']) }}"
 
