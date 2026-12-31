@@ -11,8 +11,8 @@
     rescue:
     - name: DEBUG status
       ansible.builtin.shell: systemctl status jenkins --no-pager -l 2>&1 | tail -30;
-        echo ---; journalctl -u jenkins --no-pager -n 60 2>&1; echo ---; ls -la /var/lib/jenkins
-        2>&1 | tail -30
+        echo ---; journalctl -u jenkins --no-pager -n 60 2>&1; echo ---; ls -la /var/lib/jenkins;
+        java -version 2>&1 | tail -30
       register: dbg
       changed_when: false
       failed_when: false
